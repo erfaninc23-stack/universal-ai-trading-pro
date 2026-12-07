@@ -130,5 +130,50 @@ document.getElementById('result').textContent=
 'Batas risiko: Rp'+result.toLocaleString('id-ID');
 }
 </script>
+  
+const cryptoCoins = [
+  ["BTCUSDT","Bitcoin"],
+  ["ETHUSDT","Ethereum"],
+  ["BNBUSDT","BNB"],
+  ["SOLUSDT","Solana"],
+  ["XRPUSDT","XRP"]
+];
+
+async function loadCryptoPrices(){
+  const status = document.getElementById("cryptoStatus");
+  const output = document.getElementById("cryptoPrices");
+
+  status.textContent = "Mengambil data pasar...";
+
+  try {
+    const results = await Promise.all(
+      cryptoCoins.map(async coin => {
+        const response = await fetch(
+          "https://api.binance.com/api/v3/ticker/price?symbol=" + coin[0]
+        );
+        if(!response.ok) throw new Error("API error");
+        return await response.json();
+      })
+    );
+
+    output.innerHTML = results.map((item,i) => `
+      <div class="market">
+        <span>${cryptoCoins[i][1]}</span>
+        <b>${Number(item.price).toLocaleString("en-US")} USDT</b>
+      </div>
+    `).join("");
+
+    status.textContent =
+      "TERHUBUNG • Diperbarui " + new Date().toLocaleTimeString("id-ID");
+
+  } catch(error) {
+    status.textContent =
+      "Koneksi gagal. Periksa jaringan atau akses API.";
+  }
+}
+
+loadCryptoPrices();
+setInterval(loadCryptoPrices,10000);
+
 </body>
 </html>
