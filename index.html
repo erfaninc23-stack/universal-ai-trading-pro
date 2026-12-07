@@ -1,1 +1,134 @@
-https://github.com/erfaninc23-stack/universal-ai-trading-pro/new/main?filename=index.html&utm_source=chatgpt.com
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal AI Trading Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e18;color:#edf3ff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#111a2a;border-bottom:1px solid #29364b}
+h1{font-size:21px;color:#53d6a0;margin:0 0 8px}
+main{padding:15px;max-width:850px;margin:auto}
+.panel{background:#121c2c;border:1px solid #29364b;border-radius:13px;padding:16px;margin-bottom:15px}
+h3{font-size:15px;margin:0 0 14px}
+small,.muted{color:#9baac0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1a273a;padding:13px;border-radius:9px;overflow-wrap:anywhere}
+.stat b{display:block;margin-top:8px;font-size:17px}
+.green{color:#39d99b}
+.yellow{color:#ffce68}
+button,select{background:#1b2a40;color:white;border:1px solid #3a4d67;border-radius:8px;padding:12px;width:100%;font-size:14px}
+button{cursor:pointer}
+button.active{background:#087c59}
+.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.market{padding:13px 0;border-bottom:1px solid #29364b;display:flex;justify-content:space-between;gap:8px}
+.signal{font-size:22px;font-weight:bold;color:#ffce68}
+footer{text-align:center;padding:20px;color:#8291a8;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>UNIVERSAL AI TRADING PRO</h1>
+<small>Multi-Market Intelligence System</small>
+</header>
+<main>
+<div class="panel">
+<h3>STATUS MESIN</h3>
+<div class="grid">
+<div class="stat"><small>Dashboard</small><b class="green">AKTIF</b></div>
+<div class="stat"><small>Market Data</small><b class="yellow">BELUM TERHUBUNG</b></div>
+<div class="stat"><small>AI Scanner</small><b class="yellow">MENUNGGU API</b></div>
+<div class="stat"><small>Trading Mode</small><b>MANUAL</b></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>PILIH PASAR</h3>
+<div class="filters">
+<button class="active" onclick="choose('Crypto',this)">Crypto</button>
+<button onclick="choose('Forex',this)">Forex</button>
+<button onclick="choose('Saham',this)">Saham</button>
+<button onclick="choose('Emas',this)">Emas</button>
+<button onclick="choose('Komoditas',this)">Komoditas</button>
+</div>
+<p class="muted" id="market">Pasar: Crypto</p>
+</div>
+
+<div class="panel">
+<h3>PENGATURAN TIMEFRAME</h3>
+<select id="timeframe">
+<option>1 Menit</option>
+<option>5 Menit</option>
+<option>15 Menit</option>
+<option>30 Menit</option>
+<option>1 Jam</option>
+<option>4 Jam</option>
+<option>1 Hari</option>
+<option>1 Minggu</option>
+</select>
+<br><br>
+<h3>MODE TRADING</h3>
+<select id="mode">
+<option>Manual</option>
+<option>Otomatis - Simulasi</option>
+</select>
+</div>
+
+<div class="panel">
+<h3>AI SIGNAL CENTER</h3>
+<div class="signal">MENUNGGU DATA</div>
+<p class="muted">Sinyal belum tersedia karena sumber data pasar belum terhubung.</p>
+<div class="grid">
+<div class="stat"><small>Entry</small><b>---</b></div>
+<div class="stat"><small>Stop Loss</small><b>---</b></div>
+<div class="stat"><small>Take Profit</small><b>---</b></div>
+<div class="stat"><small>Confidence</small><b>---</b></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>ANALISIS TEKNIKAL</h3>
+<div class="market"><span>RSI</span><span class="yellow">Menunggu data</span></div>
+<div class="market"><span>MACD</span><span class="yellow">Menunggu data</span></div>
+<div class="market"><span>EMA</span><span class="yellow">Menunggu data</span></div>
+<div class="market"><span>Bollinger Bands</span><span class="yellow">Menunggu data</span></div>
+<div class="market"><span>Volume</span><span class="yellow">Menunggu data</span></div>
+</div>
+
+<div class="panel">
+<h3>RISK MANAGEMENT</h3>
+<label class="muted">Modal (Rupiah)</label>
+<input id="capital" type="number" value="500000"
+style="width:100%;padding:12px;margin:10px 0;background:#1b2a40;color:white;border:1px solid #3a4d67;border-radius:8px">
+<label class="muted">Risiko per transaksi (%)</label>
+<select id="risk">
+<option value="1">1%</option>
+<option value="2">2%</option>
+</select>
+<button style="margin-top:12px" onclick="calculate()">Hitung Batas Risiko</button>
+<p id="result" class="green">Batas risiko: Rp5.000</p>
+</div>
+<footer>
+UNIVERSAL AI TRADING PRO<br>
+Dashboard versi awal<br>
+Data realtime dan eksekusi trading belum aktif.
+</footer>
+</main>
+<script>
+function choose(name,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('market').textContent='Pasar: '+name;
+}
+function calculate(){
+let capital=Number(document.getElementById('capital').value);
+let risk=Number(document.getElementById('risk').value);
+let result=capital*risk/100;
+document.getElementById('result').textContent=
+'Batas risiko: Rp'+result.toLocaleString('id-ID');
+}
+</script>
+</body>
+</html>
